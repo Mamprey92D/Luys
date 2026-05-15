@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LUMIÈRE — Le Christ vivant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Lumière d'aube — palette paisible */
+    --bg: #f5ecd9;           /* parchemin crème */
+    --bg-2: #ebdfc4;         /* crème chaud */
+    --bg-radiant: #fff5e0;   /* lumière dorée du paradis */
+    --ink: #2a1f15;          /* brun-noir chaud (jamais noir pur) */
+    --ink-soft: #4a3a28;     /* brun moyen */
+    --ink-dim: #8a7855;      /* muted chaud */
+    --gold: #b8893a;         /* or d'icône byzantine */
+    --gold-soft: #d4b06a;    /* or doux */
+    --gold-glow: #f0d590;    /* or lumineux */
+    --blue: #4a6385;         /* bleu céleste */
+    --blue-soft: #7d96b5;    /* bleu doux */
+    --rose: #c08a8a;         /* rose d'aurore */
+    --display: 'Cinzel', serif;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 1200px 800px at 50% 100%, rgba(255, 245, 224, 0.9), transparent 60%),
+      radial-gradient(ellipse 800px 600px at 80% 20%, rgba(240, 213, 144, 0.3), transparent 60%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Curseur — point d'or doux */
+  .cursor {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.2s ease, background 0.3s;
+    box-shadow:
+      0 0 20px rgba(240, 213, 144, 0.6),
+      0 0 40px rgba(184, 137, 58, 0.3);
+  }
+  .cursor.hovering { transform: scale(2.5); background: var(--rose); }
+
+  /* Texture parchemin très subtile */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+    opacity: 0.04;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  /* Halos célestes — lumières douces qui dérivent */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 28s ease-in-out infinite;
+  }
+  .orb-1 { width: 600px; height: 600px; background: var(--gold-glow); top: -200px; right: -150px; }
+  .orb-2 { width: 500px; height: 500px; background: var(--blue-soft); bottom: -150px; left: -100px; animation-delay: -10s; opacity: 0.35; }
+  .orb-3 { width: 400px; height: 400px; background: var(--rose); top: 40%; left: 30%; animation-delay: -18s; opacity: 0.22; }
+  @keyframes drift {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(80px,-60px) scale(1.15); }
+    66% { transform: translate(-50px,70px) scale(0.9); }
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    background: rgba(245, 236, 217, 0.7);
+    border-bottom: 1px solid rgba(184, 137, 58, 0.15);
+  }
+  .logo {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+  }
+  nav ul { display: flex; gap: 36px; list-style: none; }
+  nav a {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav a:hover { color: var(--gold); }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  nav a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    padding: 120px 80px 60px;
+    gap: 60px;
+  }
+  .hero-content { position: relative; z-index: 3; }
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.3s forwards;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(50px, 7vw, 110px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    color: var(--ink);
+  }
+  .hero h1 span { display: block; opacity: 0; transform: translateY(60px); animation: wordReveal 1s forwards; }
+  .hero h1 span:nth-child(1) { animation-delay: 0.5s; }
+  .hero h1 span:nth-child(2) {
+    animation-delay: 0.8s;
+    background: linear-gradient(135deg, var(--gold), var(--rose), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: italic;
+    font-family: var(--serif);
+    font-weight: 400;
+  }
+  .hero h1 span:nth-child(3) { animation-delay: 1.1s; }
+  .hero-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 1.6vw, 22px);
+    color: var(--ink-soft);
+    max-width: 480px;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1.2s 1.5s forwards;
+  }
+  .hero-ref {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 1.2s 1.8s forwards;
+  }
+
+  /* Cadre du Pantocrator — auréole dorée paisible */
+  .pantocrator-frame {
+    position: relative;
+    aspect-ratio: 3/5;
+    max-height: 80vh;
+    justify-self: center;
+    opacity: 0;
+    animation: fadeIn 2s 0.8s forwards;
+  }
+  .pantocrator-frame::before {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    background: radial-gradient(ellipse at center, rgba(240, 213, 144, 0.7), rgba(192, 138, 138, 0.2) 40%, transparent 70%);
+    filter: blur(30px);
+    z-index: -1;
+    animation: holyGlow 5s ease-in-out infinite;
+  }
+  .pantocrator-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid rgba(184, 137, 58, 0.4);
+    box-shadow:
+      0 20px 60px rgba(74, 58, 40, 0.25),
+      inset 0 0 0 1px rgba(240, 213, 144, 0.3);
+  }
+  @keyframes holyGlow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    opacity: 0;
+    animation: fadeUp 1.5s 2.3s forwards, bounce 2s 3.3s ease-in-out infinite;
+  }
+  @keyframes wordReveal { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* Marquee */
+  .marquee {
+    overflow: hidden;
+    padding: 50px 0;
+    border-top: 1px solid rgba(184, 137, 58, 0.2);
+    border-bottom: 1px solid rgba(184, 137, 58, 0.2);
+    background: rgba(235, 223, 196, 0.4);
+    position: relative;
+    z-index: 2;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: scroll 45s linear infinite;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(26px, 3.5vw, 48px);
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .marquee-item { display: flex; align-items: center; gap: 60px; }
+  .marquee-item::after {
+    content: '✟';
+    color: var(--gold);
+    font-size: 0.7em;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Manifeste */
+  .manifesto {
+    padding: 160px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .section-label {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .manifesto h2 {
+    font-family: var(--display);
+    font-size: clamp(36px, 5.5vw, 80px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    max-width: 1000px;
+    color: var(--ink);
+  }
+  .manifesto h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .manifesto p {
+    font-size: 22px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 720px;
+    font-weight: 400;
+  }
+
+  /* Vie du Christ */
+  .life {
+    padding: 120px 48px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .life-header { text-align: center; margin-bottom: 100px; }
+  .life-header h2 {
+    font-family: var(--display);
+    font-size: clamp(40px, 6vw, 88px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .life-header h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+  }
+  .life-header p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .episodes { display: flex; flex-direction: column; gap: 120px; }
+  .episode {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .episode.reverse { direction: rtl; }
+  .episode.reverse > * { direction: ltr; }
+
+  .episode-image {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .episode-image::before {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    background: radial-gradient(ellipse, var(--episode-glow, rgba(240, 213, 144, 0.6)), transparent 65%);
+    filter: blur(40px);
+    z-index: -1;
+    opacity: 0.7;
+    transition: opacity 0.6s;
+  }
+  .episode-image:hover { transform: scale(1.02); }
+  .episode-image:hover::before { opacity: 1; }
+  .episode-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid rgba(184, 137, 58, 0.35);
+    box-shadow: 0 15px 40px rgba(74, 58, 40, 0.2);
+    transition: filter 0.6s;
+  }
+  .episode-image:hover img { filter: brightness(1.05); }
+
+  .episode-num {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    font-family: var(--display);
+    font-size: 80px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(184, 137, 58, 0.5);
+    letter-spacing: -0.05em;
+    z-index: 1;
+  }
+  .episode-content { position: relative; }
+  .episode-tag {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 20px;
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid rgba(74, 99, 133, 0.35);
+    border-radius: 2px;
+    background: rgba(125, 150, 181, 0.08);
+  }
+  .episode h3 {
+    font-family: var(--display);
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .episode h3 em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+  }
+  .episode-verse {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 20px;
+    border-left: 1px solid var(--gold);
+    padding-left: 24px;
+  }
+  .episode-ref {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+  .episode-text {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  /* Témoignage */
+  .testimony {
+    padding: 160px 48px;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .testimony blockquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(28px, 4.5vw, 56px);
+    font-weight: 300;
+    line-height: 1.3;
+    margin-bottom: 40px;
+    color: var(--ink);
+  }
+  .testimony blockquote span { color: var(--gold); }
+  .testimony cite {
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* CTA — arrivée à la lumière */
+  .cta {
+    padding: 200px 48px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    background:
+      radial-gradient(ellipse at center bottom, rgba(255, 245, 224, 1), rgba(245, 236, 217, 0) 70%),
+      radial-gradient(ellipse at center, rgba(240, 213, 144, 0.4), transparent 60%);
+  }
+  .cta::after {
+    content: '';
+    position: absolute;
+    top: 30%; left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 245, 224, 0.8), transparent 70%);
+    filter: blur(60px);
+    z-index: -1;
+    animation: holyGlow 6s ease-in-out infinite;
+  }
+  .cta h2 {
+    font-family: var(--display);
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    color: var(--ink);
+    position: relative;
+  }
+  .cta h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold), var(--rose), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 400;
+  }
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 56px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .cta-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateY(100%);
+    transition: transform 0.4s;
+    z-index: -1;
+  }
+  .cta-button:hover {
+    color: var(--bg-radiant);
+    box-shadow: 0 0 50px rgba(240, 213, 144, 0.6);
+  }
+  .cta-button:hover::before { transform: translateY(0); }
+  .cta-button .arrow { transition: transform 0.3s; }
+  .cta-button:hover .arrow { transform: translateX(8px); }
+
+  /* Footer */
+  footer {
+    padding: 60px 48px;
+    border-top: 1px solid rgba(184, 137, 58, 0.2);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    background: rgba(235, 223, 196, 0.3);
+  }
+  footer .cross {
+    font-family: var(--display);
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  footer p {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+  }
+  footer .credit {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-dim);
+    letter-spacing: 0;
+    text-transform: none;
+    max-width: 600px;
+    margin: 16px auto 0;
+    opacity: 0.8;
+  }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.2s, transform 1.2s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 968px) {
+    body { cursor: auto; }
+    .cursor { display: none; }
+    .cta-button { cursor: pointer; }
+    nav { padding: 16px 20px; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+    .pantocrator-frame { max-height: 60vh; max-width: 80%; }
+    .manifesto, .life, .cta { padding-left: 24px; padding-right: 24px; padding-top: 100px; padding-bottom: 100px; }
+    .episode { grid-template-columns: 1fr; gap: 40px; }
+    .episode.reverse { direction: ltr; }
+    .episodes { gap: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav>
+  <div class="logo">LUMIÈRE</div>
+  <ul>
+    <li><a href="#manifeste">Manifeste</a></li>
+    <li><a href="#vie">La Vie</a></li>
+    <li><a href="#parole">La Parole</a></li>
+    <li><a href="#appel">L'Appel</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">In hoc signo vinces</div>
+    <h1>
+      <span>Le visage</span>
+      <span>du Dieu</span>
+      <span>vivant.</span>
+    </h1>
+    <p class="hero-sub">« Je suis la lumière du monde ; celui qui me suit ne marchera pas dans les ténèbres, mais il aura la lumière de la vie. »</p>
+    <div class="hero-ref">— Jean 8, 12</div>
+  </div>
+  <div class="pantocrator-frame">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Christ_Icon_Sinai_6th_century.jpg?width=900" alt="Christ Pantocrator, icône du VIᵉ siècle, Monastère Sainte-Catherine du Sinaï"/>
+  </div>
+  <div class="scroll-indicator">↓ Descendez</div>
+</section>
+
+<section class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">Christ est ressuscité</div>
+    <div class="marquee-item">Vraiment il est ressuscité</div>
+    <div class="marquee-item">Pax vobis</div>
+    <div class="marquee-item">Քրիստոս յարեաւ ի մեռելոց</div>
+    <div class="marquee-item">Alléluia</div>
+    <div class="marquee-item">Christ est ressuscité</div>
+    <div class="marquee-item">Vraiment il est ressuscité</div>
+    <div class="marquee-item">Pax vobis</div>
+    <div class="marquee-item">Քրիստոս յարեաւ ի մեռելոց</div>
+    <div class="marquee-item">Alléluia</div>
+  </div>
+</section>
+
+<section class="manifesto reveal" id="manifeste">
+  <div class="section-label">Manifeste</div>
+  <h2>Il n'est pas une <em>idée</em>. Il est une <em>Personne</em>.</h2>
+  <p>Le christianisme ne commence pas par une doctrine, mais par un visage. Celui d'un homme né dans une étable, qui a marché sur les chemins de Galilée, guéri les malades, pardonné aux pécheurs, accepté la croix, et qui s'est relevé du tombeau. Tout le reste découle de là. Les icônes orthodoxes ne sont pas des illustrations : ce sont des fenêtres ouvertes sur cette Présence — peintes, priées, transmises depuis bientôt deux mille ans.</p>
+</section>
+
+<section class="life" id="vie">
+  <div class="life-header reveal">
+    <h2>La <em>vie du Christ</em><br>en sept lumières.</h2>
+    <p>De l'annonce à la résurrection — chaque épisode, une icône, un mystère.</p>
+  </div>
+
+  <div class="episodes">
+
+    <div class="episode reveal" style="--episode-glow: rgba(125, 150, 181, 0.5);">
+      <div class="episode-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Annunciation_Icon_Sinai_12th_century.jpg?width=800" alt="L'Annonciation, icône du Sinaï, XIIᵉ siècle"/>
+      </div>
+      <div class="episode-content">
+        <div class="episode-num">I</div>
+        <span class="episode-tag">Annonciation</span>
+        <h3>« Voici la <em>servante</em> du Seigneur. »</h3>
+        <p class="episode-verse">L'ange Gabriel fut envoyé par Dieu dans une ville de Galilée, appelée Nazareth, à une vierge fiancée à un homme de la maison de David, nommé Joseph ; et le nom de la vierge était Marie.</p>
+        <div class="episode-ref">— Luc 1, 26-27 · Icône du Sinaï, XIIᵉ s.</div>
+        <p class="episode-text">Tout commence par un oui. Le consentement d'une jeune fille de Nazareth ouvre le ciel. Dieu ne s'impose pas — il demande, et attend.</p>
+      </div>
+    </div>
+
+    <div class="episode reverse reveal" style="--episode-glow: rgba(240, 213, 144, 0.7);">
+      <div class="episode-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nativity,_St._Catherine_Monastery,_Sinai,_6th_century.jpg?width=800" alt="La Nativité, icône du Sinaï, VIᵉ siècle"/>
+      </div>
+      <div class="episode-content">
+        <div class="episode-num">II</div>
+        <span class="episode-tag">Nativité</span>
+        <h3>« Le Verbe s'est fait <em>chair</em>. »</h3>
+        <p class="episode-verse">Et elle enfanta son fils premier-né, l'enveloppa de langes, et le coucha dans une crèche, parce qu'il n'y avait pas de place pour eux dans l'hôtellerie.</p>
+        <div class="episode-ref">— Luc 2, 7 · Icône du Sinaï, VIᵉ s.</div>
+        <p class="episode-text">Dieu se fait nourrisson. Sa puissance se révèle dans une vulnérabilité absolue. La crèche est le scandale et la beauté du christianisme.</p>
+      </div>
+    </div>
+
+    <div class="episode reveal" style="--episode-glow: rgba(125, 150, 181, 0.55);">
+      <div class="episode-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baptism_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg?width=800" alt="Le Baptême du Christ, icône du XVᵉ siècle"/>
+      </div>
+      <div class="episode-content">
+        <div class="episode-num">III</div>
+        <span class="episode-tag">Baptême · Théophanie</span>
+        <h3>« Celui-ci est mon Fils <em>bien-aimé</em>. »</h3>
+        <p class="episode-verse">Dès qu'il fut baptisé, Jésus sortit de l'eau ; et voici, les cieux s'ouvrirent, et il vit l'Esprit de Dieu descendre comme une colombe et venir sur lui. Et voici, une voix fit entendre des cieux ces paroles : Celui-ci est mon Fils bien-aimé.</p>
+        <div class="episode-ref">— Matthieu 3, 16-17 · École de Moscou, XVᵉ s.</div>
+        <p class="episode-text">Au Jourdain, le ciel se déchire. Pour la première fois dans l'histoire, la Trinité tout entière se manifeste : le Père, le Fils, l'Esprit.</p>
+      </div>
+    </div>
+
+    <div class="episode reverse reveal" style="--episode-glow: rgba(240, 213, 144, 0.65);">
+      <div class="episode-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Transfiguration_(Annunciation_Cathedral,_Kremlin).jpg?width=800" alt="La Transfiguration, icône de la Cathédrale de l'Annonciation, Kremlin"/>
+      </div>
+      <div class="episode-content">
+        <div class="episode-num">IV</div>
+        <span class="episode-tag">Transfiguration</span>
+        <h3>« Son visage <em>resplendit</em> comme le soleil. »</h3>
+        <p class="episode-verse">Il fut transfiguré devant eux ; son visage resplendit comme le soleil, et ses vêtements devinrent blancs comme la lumière.</p>
+        <div class="episode-ref">— Matthieu 17, 2 · Cathédrale de l'Annonciation, Moscou</div>
+        <p class="episode-text">Sur le mont Thabor, trois disciples voient un instant ce qui était caché : la divinité du Christ, lumière incréée, qui transparaît à travers la chair.</p>
+      </div>
+    </div>
+
+    <div class="episode reveal" style="--episode-glow: rgba(192, 138, 138, 0.5);">
+      <div class="episode-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Entry_into_Jerusalem_(Annunciation_Cathedral_in_Moscow).jpg?width=800" alt="Entrée à Jérusalem, icône de la Cathédrale de l'Annonciation, Moscou"/>
+      </div>
+      <div class="episode-content">
+        <div class="episode-num">V</div>
+        <span class="episode-tag">Entrée à Jérusalem</span>
+        <h3>« Hosanna au Fils de <em>David</em> ! »</h3>
+        <p class="episode-verse">Une foule très nombreuse étendit ses vêtements sur le chemin ; d'autres coupèrent des branches d'arbres, et en jonchèrent la route. Ceux qui précédaient et ceux qui suivaient Jésus criaient : Hosanna au Fils de David !</p>
+        <div class="episode-ref">— Matthieu 21, 8-9 · École de Moscou</div>
+        <p class="episode-text">Le Roi entre dans sa ville sur un ânon. Acclamé un dimanche, abandonné le vendredi. La foule a la mémoire courte — mais Dieu, lui, va jusqu'au bout.</p>
+      </div>
+    </div>
+
+    <div class="episode reverse reveal" style="--episode-glow: rgba(192, 138, 138, 0.55);">
+      <div class="episode-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Crucifixion_Icon_Sinai_12th_century.jpg?width=800" alt="La Crucifixion, icône du Sinaï, XIIᵉ siècle"/>
+      </div>
+      <div class="episode-content">
+        <div class="episode-num">VI</div>
+        <span class="episode-tag">Crucifixion</span>
+        <h3>« <em>Tout est accompli.</em> »</h3>
+        <p class="episode-verse">Quand Jésus eut pris le vinaigre, il dit : Tout est accompli. Et, baissant la tête, il rendit l'esprit.</p>
+        <div class="episode-ref">— Jean 19, 30 · Icône du Sinaï, XIIᵉ s.</div>
+        <p class="episode-text">Le Créateur de l'univers, cloué sur un bois par sa créature, pardonne à ses bourreaux. Le pire instant de l'histoire devient, par grâce, le centre de tout.</p>
+      </div>
+    </div>
+
+    <div class="episode reveal" style="--episode-glow: rgba(240, 213, 144, 0.8);">
+      <div class="episode-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ascension_(1410-20s,_GTG).jpg?width=800" alt="L'Ascension, icône attribuée à Rublev, début XVᵉ siècle, Galerie Tretiakov"/>
+      </div>
+      <div class="episode-content">
+        <div class="episode-num">VII</div>
+        <span class="episode-tag">Résurrection · Ascension</span>
+        <h3>« Je suis avec vous <em>tous les jours</em>. »</h3>
+        <p class="episode-verse">Je suis avec vous tous les jours, jusqu'à la fin du monde.</p>
+        <div class="episode-ref">— Matthieu 28, 20 · École de Rublev, début XVᵉ s.</div>
+        <p class="episode-text">Le tombeau est vide. Le Christ ressuscité monte vers le Père sans nous quitter. C'est de là que le christianisme tire toute sa force : si cela est vrai, plus rien n'est jamais comme avant.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="testimony reveal" id="parole">
+  <div class="section-label" style="justify-content: center; display: inline-flex;">Témoignage</div>
+  <blockquote style="margin-top: 32px;">« Tu nous as faits pour toi, Seigneur, et notre cœur est sans repos <span>tant qu'il ne repose en toi</span>. »</blockquote>
+  <cite>— Saint Augustin, Confessions, Livre I</cite>
+</section>
+
+<section class="cta" id="appel">
+  <h2 class="reveal">Ce n'est pas la fin.<br>C'est <em>le commencement</em>.</h2>
+  <a href="#" class="cta-button reveal">
+    Commencer le chemin
+    <span class="arrow">→</span>
+  </a>
+</section>
+
+<footer>
+  <div class="cross">✟</div>
+  <p>LUMIÈRE — Soli Deo Gloria — MMXXVI</p>
+  <p class="credit">Icônes du domaine public, mises à disposition par Wikimedia Commons. Monastère Sainte-Catherine du Sinaï · Cathédrale de l'Annonciation, Kremlin · École d'Andreï Roublev.</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top = e.clientY - 6 + 'px';
+  });
+  document.querySelectorAll('a, .episode-image, .cta-button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
